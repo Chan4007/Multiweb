@@ -1,0 +1,12 @@
+{
+  "name": "multi-web-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "แดชบอร์ดดูข้อมูลหลายเว็บพร้อมกัน",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

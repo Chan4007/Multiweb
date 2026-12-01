@@ -1,0 +1,70 @@
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Sarabun',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{display:flex;gap:10px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:10}
+header h1{font-size:18px;margin-right:auto}
+header h1 small{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
+button,select,input,textarea{font:inherit;border-radius:8px;border:1px solid var(--line);background:#0b1220;color:var(--text);padding:6px 12px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+.primary{background:var(--accent);color:#0f172a;border:none;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:16px;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;height:420px;min-height:160px;resize:vertical}
+.panel.full{position:fixed;inset:0;height:auto!important;z-index:50;border-radius:0;resize:none}
+.ph{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.ph .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ph small{color:var(--muted);font-size:12px}
+.ph button{padding:2px 8px;font-size:13px}
+.pb{flex:1;overflow:auto;position:relative}
+.pb iframe{width:100%;height:100%;border:0;background:#fff}
+.pb pre{padding:12px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+.pb table{width:100%;border-collapse:collapse;font-size:14px}
+.pb td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.pb td:last-child{text-align:right;font-weight:600;color:var(--accent)}
+.big{font-size:48px;font-weight:700;color:var(--accent);padding:40px;text-align:center}
+.feed a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:14px}
+.feed a:hover{background:#0b1220}
+.feed small{color:var(--muted)}
+.err{padding:16px;color:#f87171;line-height:1.6}
+.err small{color:var(--muted)}
+.err button{margin-top:10px}
+.info{padding:16px;color:var(--muted);line-height:1.7}
+.info button{margin:10px 6px 0 0}
+.loading{padding:16px;color:var(--muted)}
+.hint{position:absolute;bottom:6px;right:8px;font-size:11px;background:#000a;color:#fff;padding:3px 8px;border-radius:6px;pointer-events:none;z-index:3}
+
+/* Facebook Page Plugin */
+.fbwrap{display:flex;justify-content:center;align-items:flex-start;height:100%;background:#f0f2f5;overflow:hidden}
+.fbwrap iframe{flex:none;background:#fff}
+
+/* ตัวดูรูป (ซูม/เลื่อน) */
+.imgwrap{position:absolute;inset:0;overflow:hidden;background:#000;cursor:grab;touch-action:none}
+.imgwrap.drag{cursor:grabbing}
+.imgwrap img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.imgbar{position:absolute;top:8px;right:8px;display:flex;gap:4px;align-items:center;background:#000b;padding:4px;border-radius:8px;z-index:2;cursor:default}
+.imgbar button{padding:2px 9px;font-size:13px}
+.imgbar .zl{min-width:52px;text-align:center;font-size:12px;color:#fff}
+
+/* กำแพงกล้อง */
+.camgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);gap:2px;background:#000}
+.cam{position:relative;overflow:hidden;min-height:0;background:#111;cursor:zoom-in}
+.cam img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.cam.off img{opacity:.3}
+.camlbl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:6px;padding:4px 8px;font-size:12px;color:#fff;background:linear-gradient(transparent,#000d)}
+.camlbl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.camlbl small{color:#cbd5e1;flex:none}
+.camst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:12px;color:#fbbf24}
+.camst[hidden]{display:none}
+.camgrid.solo{grid-template-columns:1fr;grid-template-rows:1fr}
+.camgrid.solo .cam{display:none}
+.camgrid.solo .cam.on{display:block;cursor:zoom-out}
+
+/* หน้าต่างตั้งค่า */
+dialog{margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(560px,94vw)}
+dialog::backdrop{background:#0009}
+dialog label{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}
+dialog input,dialog select,dialog textarea{width:100%}
+dialog textarea{min-height:140px;font-size:13px;font-family:ui-monospace,Consolas,monospace;resize:vertical}
+.two{display:flex;gap:10px}.two>div{flex:1}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+@media(max-width:800px){#grid{grid-template-columns:1fr!important}.panel{grid-column:auto!important}.two{flex-direction:column;gap:0}}

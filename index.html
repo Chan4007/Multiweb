@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Web Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📊 Multi-Web Dashboard <small id="mode"></small></h1>
+  <label>คอลัมน์ <select id="cols"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  <button onclick="refreshAll()">🔄 รีเฟรชทั้งหมด</button>
+  <button onclick="exportCfg()">💾 Export</button>
+  <button onclick="$('#file').click()">📂 Import</button>
+  <button onclick="resetCfg()" title="กลับไปใช้แผงตัวอย่าง">↺ Reset</button>
+  <input type="file" id="file" accept=".json" hidden>
+  <button class="primary" onclick="openDlg()">＋ เพิ่มแผง</button>
+</header>
+<main id="grid"></main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h3 id="dlgTitle">เพิ่มแผง</h3>
+    <label>ชื่อแผง</label><input name="title" required>
+    <label>ประเภท</label>
+    <select name="type">
+      <option value="iframe">เว็บไซต์ (ฝังหน้าเว็บ)</option>
+      <option value="cams">กล้องหลายตัว (กำแพงกล้อง CCTV)</option>
+      <option value="img">รูปภาพ (ซูมได้ + รีเฟรชอัตโนมัติ เช่น ภาพดาวเทียม)</option>
+      <option value="fb">เพจ Facebook (ใส่ลิงก์เพจ เช่น https://www.facebook.com/DDPMNews)</option>
+      <option value="json">API (JSON)</option>
+      <option value="rss">ข่าว RSS Feed</option>
+    </select>
+    <label id="urlLbl">URL</label><input name="url" type="url">
+    <div id="fCams" hidden>
+      <label>รายการกล้อง: บรรทัดละ 1 ตัว ในรูปแบบ <b>ชื่อกล้อง | ลิงก์รูป</b> (ไม่ใส่ชื่อก็ได้)</label>
+      <textarea name="cams" placeholder="ถ.ราษฎร์ยินดี | https://.../cam22.jpg&#10;คลอง ร.1 | https://.../cam05.jpg&#10;https://.../cam07.jpg"></textarea>
+    </div>
+    <div id="fPath">
+      <label>JSON path (เช่น rates.THB เว้นว่างไว้ = แสดงทั้งหมด)</label><input name="path">
+    </div>
+    <div class="two">
+      <div>
+        <label>รีเฟรชอัตโนมัติ (วินาที, 0 = ปิด)</label>
+        <input name="interval" type="number" min="0" value="0">
+      </div>
+      <div>
+        <label>ดึงผ่านเซิร์ฟเวอร์ (proxy)</label>
+        <select name="proxy">
+          <option value="auto">อัตโนมัติ (เฉพาะลิงก์ http://)</option>
+          <option value="on">ใช้เสมอ (สำหรับเว็บที่ห้ามฝัง)</option>
+          <option value="off">ไม่ใช้</option>
+        </select>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <label>ความกว้างแผง</label>
+        <select name="span">
+          <option value="1">1 คอลัมน์</option>
+          <option value="2">2 คอลัมน์</option>
+          <option value="3">3 คอลัมน์</option>
+          <option value="4">เต็มแถว</option>
+        </select>
+      </div>
+      <div>
+        <label>ความสูงแผง (px)</label>
+        <input name="height" type="number" min="160" step="20" value="420">
+      </div>
+    </div>
+    <div class="row">
+      <button value="cancel" formnovalidate>ยกเลิก</button>
+      <button class="primary" value="ok">บันทึก</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

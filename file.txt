@@ -1,0 +1,7 @@
+multi-dashboard/
+├── package.json
+├── server.js          ← เซิร์ฟเวอร์ + proxy (ใช้ Node.js ไม่ต้องติดตั้งไลบรารีเพิ่ม)
+└── public/
+    ├── index.html
+    ├── style.css
+    └── app.js

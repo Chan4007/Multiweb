@@ -1,0 +1,82 @@
+[
+  {
+    "id": "a1",
+    "title": "เรดาร์สทิงพระ",
+    "type": "iframe",
+    "url": "https://radartambon.pages.dev/picker/stp",
+    "path": "current_weather",
+    "interval": "600",
+    "span": "1",
+    "height": "540"
+  },
+  {
+    "id": "a4",
+    "title": "เรดาร์หาดใหญ่",
+    "type": "iframe",
+    "url": "https://radartambon.pages.dev/picker/hyi",
+    "path": "",
+    "interval": "600",
+    "span": "1",
+    "height": "440"
+  },
+  {
+    "id": "a2",
+    "title": "เรดาร์สุราษฎร์ธานี",
+    "type": "iframe",
+    "url": "https://radartambon.pages.dev/picker/srt",
+    "path": "",
+    "interval": "600",
+    "span": "1",
+    "height": "540"
+  },
+  {
+    "id": "a3",
+    "title": "📰 BBC Thai",
+    "type": "iframe",
+    "url": "http://www.sattmet.tmd.go.th/satmet/thai/ir_enh/18.jpg",
+    "path": "",
+    "interval": "900",
+    "span": "4",
+    "height": "600"
+  },
+  {
+    "id": "mwpv99u8",
+    "title": "AWS",
+    "type": "iframe",
+    "url": "https://www.thaiwater.net/weather/rainfall",
+    "path": "",
+    "interval": "900",
+    "span": "2",
+    "height": "900"
+  },
+  {
+    "id": "mwpynllg",
+    "title": "weather map",
+    "type": "iframe",
+    "url": "https://www.tmd.go.th/supportData/synopticCharts",
+    "path": "",
+    "interval": "9000",
+    "span": "1",
+    "height": "800"
+  },
+  {
+    "id": "mwpyptk3",
+    "title": "Mr.Somkuan",
+    "type": "iframe",
+    "url": "https://www.facebook.com/somkuan.tonjan.2025",
+    "path": "",
+    "interval": "0",
+    "span": "1",
+    "height": "900"
+  },
+  {
+    "id": "mwpz1gcy",
+    "title": "Dr.Wattana",
+    "type": "iframe",
+    "url": "https://www.facebook.com/Wattanakanbua",
+    "path": "",
+    "interval": "0",
+    "span": "1",
+    "height": "900"
+  }
+]
